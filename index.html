@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-Code | Spectral Synthesis Hub</title>
+  <meta name="author" content="Sekhar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Comfortaa:wght@300..700&family=Lexend+Exa:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0510;
+      --spectral: #df00ff;
+      --spectral-dim: rgba(223, 0, 255, 0.1);
+      --text: #e0d0f0;
+      --surface: rgba(20, 10, 30, 0.7);
+      --border: rgba(223, 0, 255, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Comfortaa', cursive;
+      background-image: 
+        radial-gradient(circle at 50% 0%, #1a0a2e 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, #2e054a 0%, transparent 60%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .aura {
+      position: fixed; inset: 0;
+      background: radial-gradient(circle at center, transparent 0%, rgba(10,5,16,0.8) 100%);
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      margin-bottom: 70px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Audiowide', sans-serif;
+      font-size: 3.5rem;
+      text-transform: uppercase;
+      letter-spacing: 10px;
+      color: #fff;
+      text-shadow: 0 0 30px var(--spectral-dim);
+      transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    h1:hover {
+      letter-spacing: 20px;
+      color: var(--spectral);
+    }
+
+    .spectral-label {
+      font-family: 'Lexend Exa', sans-serif;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      color: var(--spectral);
+      margin-top: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px;
+      backdrop-filter: blur(30px);
+      position: relative;
+      border-radius: 30px;
+    }
+
+    h2 {
+      font-family: 'Lexend Exa', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      color: var(--spectral);
+    }
+
+    .resonance-zone {
+      margin-top: 20px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 2px;
+      background: rgba(223, 0, 255, 0.1);
+      -webkit-appearance: none;
+      outline: none;
+      margin-bottom: 25px;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px; height: 15px;
+      background: var(--spectral);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--spectral);
+    }
+
+    .wave-track {
+      height: 4px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--spectral), #00d2ff);
+      transition: 1s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type=text], textarea {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 15px;
+      font-family: inherit;
+      outline: none;
+      border-radius: 15px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--spectral);
+      background: rgba(223, 0, 255, 0.05);
+    }
+
+    button[type=submit] {
+      background: var(--spectral);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      border-radius: 15px;
+      text-transform: uppercase;
+    }
+
+    #taskList {
+      list-style: none;
+      margin-top: 25px;
+    }
+
+    #taskList li {
+      padding: 15px;
+      background: rgba(223, 0, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #b0a0c0;
+    }
+
+    .rm-btn {
+      color: var(--spectral);
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    #themeToggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--spectral);
+      font-size: 0.6rem;
+      padding: 6px 15px;
+      cursor: pointer;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="aura"></div>
+  
+  <main class="wrap">
+    <header>
+      <h1>S-CODE</h1>
+      <div class="spectral-label">Spectral Logic Synchronization // Phase 4.2 // <span style="color: #fff; font-weight: 800;">SPECTRAL ARCHITECT: SEKHAR</span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Frequency Depth</h2>
+        <div class="resonance-zone">
+          <input id="progressInput" type="range" min="0" max="100" value="35" />
+          <div class="wave-track"><div id="progressBar" style="width: 35%;"></div></div>
+          <p style="margin-top: 20px; font-size: 0.7rem; letter-spacing: 2px;">RESONANCE LOCK: <span id="progressLabel" style="color: var(--spectral)">35</span>%</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Synthesis Directives</h2>
+        <form id="taskForm">
+          <input id="taskInput" type="text" placeholder="Designate spectral hook..." required />
+          <button type="submit">Inject Protocol</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+
+      <section class="card" style="grid-column: span 2;">
+        <h2>Entropy Buffer / Intercept Data</h2>
+        <textarea id="notes" rows="5" placeholder="Documenting spectral anomalies and wave-function correlations..."></textarea>
+      </section>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+      <button id="themeToggle">Recalibrate Optics</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
